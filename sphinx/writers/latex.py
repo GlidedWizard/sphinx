@@ -1861,8 +1861,10 @@ class LaTeXTranslator(SphinxTranslator):
             self.body.append(self.hypertarget(id, anchor=anchor))
 
         # skip if visitor for next node supports hyperlink
+        # (a transition between the target and that node is transparent;
+        # with Docutils 0.23 the transition follows the target)
         next_node: Node | None = node
-        while isinstance(next_node, nodes.target):
+        while isinstance(next_node, (nodes.target, nodes.transition)):
             next_node = next_node.next_node(ascend=True)
 
         domain = self._domains.standard_domain

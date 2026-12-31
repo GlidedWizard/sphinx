@@ -2004,6 +2004,15 @@ def test_latex_labels(app: SphinxTestApp) -> None:
     assert result.count(r'\label{\detokenize{index:section1}}') == 1
     # https://github.com/sphinx-doc/sphinx/issues/13609
     assert r'\phantomsection\label{\detokenize{index:id' not in result
+    # A label after a transition, before a section, is emitted once,
+    # by the section, not also by the target.
+    # See: https://github.com/sphinx-doc/sphinx/issues/15082
+    assert result.count(r'\label{\detokenize{index:section4}}') == 1
+    assert (
+        '\\chapter{after transition}\n'
+        r'\label{\detokenize{index:after-transition}}'
+        r'\label{\detokenize{index:section4}}'
+    ) in result
 
 
 @pytest.mark.sphinx('latex', testroot='latex-figure-in-admonition')

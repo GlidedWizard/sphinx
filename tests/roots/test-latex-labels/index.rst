@@ -72,3 +72,12 @@ subsubsection
 * Named hyperlink reference with embedded alias reference: `subsection <section1_>`_.
 
   .. See: https://github.com/sphinx-doc/sphinx/issues/5948
+
+----------
+
+.. _section4:
+
+after transition
+----------------
+
+Text.

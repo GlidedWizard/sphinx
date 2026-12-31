@@ -31,6 +31,9 @@ Bugs fixed
 * #3705: LaTeX: Place figure reference anchors above images in
   topics and sidebars.
   Patch by akoroderdeniteenfeld-sudo
+* #15082: LaTeX: do not emit a label twice for a target that follows
+  a transition and precedes a section (with Docutils 0.23 or later).
+  Patch by Abdelrahman Moataz
 
 Testing
 -------
